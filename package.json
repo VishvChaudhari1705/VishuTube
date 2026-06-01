@@ -1,0 +1,19 @@
+{
+  "name": "vishutube",
+  "version": "1.0.0",
+  "description": "VishuTube - Futuristic Interstellar Neon Space Video Streaming Platform",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1",
+    "start": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "youtube-clone",
+    "vishutube",
+    "space-theme",
+    "neon-cyberpunk",
+    "custom-video-player"
+  ],
+  "author": "Commander Stardust",
+  "license": "MIT"
+}

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VishuTube - Professional Interstellar Streaming</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore beautiful interstellar nebulas, black holes, solar systems, and cosmic time-lapses on VishuTube - a futuristic, high-fidelity video platform with anti-gravity spaces.">
+  <meta name="keywords" content="space, galaxy, nebula, black hole, stargate, astronomy, space exploration, rocket, lofi beats">
+  <meta name="author" content="Commander Stardust">
+  
+  <!-- Modern styles stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Futuristic Space Ambient Particle Backdrop -->
+  <div id="space-background">
+    <div id="space-stars"></div>
+  </div>
+
+  <!-- Primary Application Layout -->
+  <div id="app-layout">
+    
+    <!-- Floating Space Header -->
+    <header class="floating-header">
+      
+      <div class="header-left">
+        <button class="hamburger-btn" id="sidebar-toggle" aria-label="Toggle Sidebar">
+          ☰
+        </button>
+        <a href="#home" class="logo-container">
+          <span class="logo-icon">🛸</span>
+          <span class="orbitron" style="font-size: 18px; letter-spacing: 1px;">VISHUTUBE</span>
+        </a>
+      </div>
+      
+      <div class="header-center">
+        <form class="search-bar-container" id="header-search-form">
+          <input type="text" class="search-input" id="search-input-field" placeholder="Search cosmic logs, planets, nebulas..." aria-label="Search">
+          <button type="submit" class="search-btn" aria-label="Submit Search">🔍</button>
+        </form>
+        <button class="header-icon-btn voice-search-btn" title="Search with Telepathy" aria-label="Voice Search">🎙️</button>
+      </div>
+      
+      <div class="header-right" id="header-profile-block">
+        
+        <!-- Theme Switcher Button -->
+        <button class="header-icon-btn theme-switcher-btn" id="header-theme-toggle" title="Toggle Celestial Light Mode">
+          ☀️
+        </button>
+
+        <button class="upload-nav-btn" id="header-upload-btn">
+          <span>🚀</span>
+          <span>Transmit Log</span>
+        </button>
+        
+        <button class="header-icon-btn bell-notification-btn" title="Galactic Communications" id="notif-bell-btn">
+          <span>🔔</span>
+          <span class="notif-badge">3</span>
+        </button>
+
+        <!-- Account / Sign In State will toggle here via JS -->
+        <button class="profile-avatar-btn glow-active" id="header-profile-btn" aria-label="User Profile">
+          👩‍🚀
+        </button>
+        
+        <!-- User Profile Dropdown Menu -->
+        <div class="profile-dropdown-menu" id="header-profile-dropdown">
+          <div class="dropdown-header-block">
+            <div class="dropdown-avatar" id="dropdown-user-avatar">👩‍🚀</div>
+            <div class="dropdown-meta">
+              <h5 id="dropdown-username">Commander Stardust</h5>
+              <p id="dropdown-handle">@cmd_stardust</p>
+            </div>
+          </div>
+          <div class="dropdown-nav-list">
+            <a href="#profile?id=user-channel" class="dropdown-nav-opt"><i>👩‍🚀</i> Your Deck Channel</a>
+            <button class="dropdown-nav-opt" id="dropdown-opt-customize"><i>⚙️</i> Customize Deck</button>
+            <button class="dropdown-nav-opt" id="dropdown-opt-theme"><i>☀️</i> Toggle Light Mode</button>
+            <button class="dropdown-nav-opt dropdown-signout-btn" id="dropdown-opt-signout" style="color: var(--neon-purple);"><i>🚪</i> Disconnect (Logout)</button>
+          </div>
+        </div>
+
+      </div>
+      
+    </header>
+
+    <!-- Collapsible Sidebar - Redesigned YouTube-style -->
+    <aside class="cosmic-sidebar">
+      
+      <nav class="sidebar-nav">
+        <!-- Section 1: Main -->
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-item active" data-route="home">
+            <a href="#home">
+              <i>🏠</i>
+              <span>Hub Grid</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="shorts">
+            <a href="#shorts">
+              <i>📱</i>
+              <span>Shorts Feed</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="subscriptions">
+            <a href="#subscriptions">
+              <i>📡</i>
+              <span>Subscriptions</span>
+            </a>
+          </li>
+        </ul>
+        
+        <hr class="sidebar-divider">
+        
+        <!-- Section 2: Library (You) -->
+        <div class="sidebar-section-title">YOU</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-item" data-route="profile?id=user-channel">
+            <a href="#profile?id=user-channel">
+              <i>👩‍🚀</i>
+              <span>Your Deck</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="history">
+            <a href="#history">
+              <i>🕰️</i>
+              <span>Flight History</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="liked">
+            <a href="#liked">
+              <i>📂</i>
+              <span>Saved Logs</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="watch-later">
+            <a href="#watch-later">
+              <i>⏳</i>
+              <span>Watch Later</span>
+            </a>
+          </li>
+        </ul>
+        
+        <hr class="sidebar-divider">
+
+        <!-- Section 3: Subscriptions -->
+        <div class="sidebar-section-title">CREW VOYAGES</div>
+        <nav class="sidebar-sub-list" id="sidebar-subscriptions-list">
+          <!-- Populated dynamically via JS -->
+        </nav>
+        
+        <hr class="sidebar-divider">
+
+        <!-- Section 4: Explore -->
+        <div class="sidebar-section-title">EXPLORE SECTORS</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-item" data-route="trending">
+            <a href="#trending">
+              <i>🔥</i>
+              <span>Trending</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="home?category=Sci-Fi">
+            <a href="#home?category=Sci-Fi">
+              <i>👾</i>
+              <span>Sci-Fi Simulation</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-route="home?category=Lofi%20Beats">
+            <a href="#home?category=Lofi%20Beats">
+              <i>🎵</i>
+              <span>Ambient Beats</span>
+            </a>
+          </li>
+        </ul>
+        
+      </nav>
+      
+    </aside>
+
+    <!-- Main Content Portal -->
+    <main class="main-portal" id="view-portal">
+      <!-- Dynamic views loaded dynamically here -->
+    </main>
+
+  </div>
+
+  <!-- Space Modals (Glassmorphic Forms) -->
+  
+  <!-- 1. Video Upload Modal -->
+  <div class="modal-backdrop" id="upload-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      <h3 class="modal-title orbitron">TRANSMIT DECK LOG</h3>
+      
+      <form id="gt-upload-form">
+        
+        <div class="form-group">
+          <label>DRAG & DROP VIDEO TRANSMISSION</label>
+          <div class="upload-dropzone" id="modal-upload-zone">
+            <i>🛸</i>
+            <p>Drag space video files here or click to browse</p>
+            <span>Supports MP4, WebM formats</span>
+            <div style="margin-top: 10px;">
+              <button type="button" class="btn-space-outline" id="load-demo-media-btn" style="padding: 6px 12px; font-size:11px;">
+                ⚡ Try Demo Space Video
+              </button>
+            </div>
+          </div>
+          
+          <input type="file" id="video-file-input" accept="video/*" class="d-none">
+          
+          <div class="d-none" id="upload-file-preview">
+            <!-- Appended file preview here -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="upload-title-field">MISSION TITLE</label>
+          <input type="text" id="upload-title-field" placeholder="e.g. Star Cluster Expansion Coordinates" required>
+        </div>
+
+        <div class="form-group">
+          <label for="upload-desc-field">DECK LOG DESCRIPTION</label>
+          <textarea id="upload-desc-field" rows="3" placeholder="Describe the coordinates and galactic environment..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="upload-category-field">SECTOR CATEGORY</label>
+          <select id="upload-category-field">
+            <option value="Nebulas">Nebulas</option>
+            <option value="Planets">Planets</option>
+            <option value="Astronauts">Astronauts</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Lofi Beats">Lofi Beats</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-space-outline modal-close-btn">Abort</button>
+          <button type="submit" class="btn-space-neon">Launch Transmission</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Profile Customization Modal -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      <h3 class="modal-title orbitron">CUSTOMIZE COMMAND DECK</h3>
+      
+      <form id="gt-profile-form">
+        
+        <div class="form-group">
+          <label for="profile-username-input">COMMANDER IDENTITY</label>
+          <input type="text" id="profile-username-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="profile-bio-input">MISSION STATS / BIO</label>
+          <textarea id="profile-bio-input" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="profile-avatar-select">CREW AVATAR</label>
+          <select id="profile-avatar-select">
+            <option value="👩‍🚀">👩‍🚀 Commander</option>
+            <option value="👨‍🚀">👨‍🚀 Navigator</option>
+            <option value="👽">👽 Alien Diplomat</option>
+            <option value="🤖">🤖 Cybernetic Droid</option>
+            <option value="👾">👾 Retro Space Invader</option>
+            <option value="🌌">🌌 Stardust Singularity</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="profile-banner-select">WARP DRIVE GRADIENT (BANNER)</label>
+          <select id="profile-banner-select">
+            <option value="linear-gradient(135deg, #05050a 0%, #1e0066 50%, #00f0ff 100%)">Cyber Cyan Warp</option>
+            <option value="linear-gradient(135deg, #120c1f 0%, #bd00ff 100%)">Deep Cosmos Magenta</option>
+            <option value="linear-gradient(135deg, #090914 0%, #3e0c70 100%)">Ultraviolet Aura</option>
+            <option value="linear-gradient(135deg, #02111d 0%, #00f0ff 100%)">Orion Nebula Blue</option>
+            <option value="linear-gradient(135deg, #2b0b30 0%, #820b9e 100%)">Solar Eclipse Flare</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-space-outline modal-close-btn">Abort</button>
+          <button type="submit" class="btn-space-neon">Save Space Deck</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Interstellar Authentication Modal (NEW) -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-window" style="width: 500px;">
+      <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      
+      <!-- Modal tab selector headers -->
+      <div class="auth-tabs-header">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-signin-btn">SIGN IN</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-signup-btn">SIGN UP</button>
+      </div>
+
+      <!-- Auth Form Container -->
+      <div id="auth-forms-portal">
+        
+        <!-- Tab A: Sign In -->
+        <div id="auth-signin-tab-panel">
+          <h3 class="orbitron" style="font-size:14px; margin-bottom:16px; text-align:center; color:var(--neon-cyan);">CONNECT DECK TELEMETRIES</h3>
+          
+          <!-- Social auth grid -->
+          <div class="social-auth-grid">
+            <button type="button" class="btn-social-auth google-btn" id="auth-google-signin-btn">
+              <i>🌐</i> Google Connect
+            </button>
+            <button type="button" class="btn-social-auth facebook-btn" id="auth-facebook-signin-btn">
+              <i>📘</i> Facebook Connect
+            </button>
+          </div>
+
+          <div class="auth-separator">OR CONNECT VIA PHONE TELEMETRY</div>
+
+          <!-- Phone OTP input section -->
+          <div class="phone-otp-block">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>PHONE SIGNAL VECTOR</label>
+              <div class="phone-input-row">
+                <input type="tel" id="auth-phone-input" placeholder="+91 99999 88888">
+                <button type="button" class="btn-send-otp" id="auth-send-otp-btn">Send OTP</button>
+              </div>
+            </div>
+
+            <!-- OTP Input field (hidden until OTP sent) -->
+            <div class="otp-verify-row d-none" id="auth-otp-field-container">
+              <label>Simulated OTP Transmitted! Enter Code (Try: 123456)</label>
+              <div class="otp-input-container">
+                <input type="text" id="auth-otp-input" maxlength="6" placeholder="******">
+                <button type="button" class="btn-verify-otp" id="auth-verify-otp-btn">Verify</button>
+              </div>
+              <span id="auth-otp-timer" style="font-size:10px; color:var(--text-muted); text-align:right; margin-top:2px;">Resend in 60s</span>
+            </div>
+          </div>
+
+          <div class="auth-separator">OR USE CREW IDENTITIES</div>
+
+          <form id="gt-signin-form">
+            <div class="form-group">
+              <label for="signin-username-input">IDENTITY HANDLE</label>
+              <input type="text" id="signin-username-input" placeholder="e.g. Commander Stardust" required>
+            </div>
+            <div class="form-group">
+              <label for="signin-pass-input">WARP CODE (PASSWORD)</label>
+              <input type="password" id="signin-pass-input" placeholder="••••••••" required>
+            </div>
+            <div class="modal-footer" style="padding-top:10px; margin-top:10px;">
+              <button type="submit" class="btn-space-neon" style="width:100%;">Connect Space Deck</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab B: Sign Up (Hidden by default) -->
+        <div class="d-none" id="auth-signup-tab-panel">
+          <h3 class="orbitron" style="font-size:14px; margin-bottom:16px; text-align:center; color:var(--neon-purple);">REGISTER NEW DECK COMMANDER</h3>
+          
+          <form id="gt-signup-form">
+            <div class="form-group">
+              <label for="signup-username-input">COMMANDER BRAND NAME</label>
+              <input type="text" id="signup-username-input" placeholder="e.g. Astro Explorer" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-email-input">TELEMETRY EMAIL</label>
+              <input type="email" id="signup-email-input" placeholder="commander@solar-orbit.org" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-pass-input">WARP ACCESS CODE (PASSWORD)</label>
+              <input type="password" id="signup-pass-input" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-avatar-select">CHOOSE CREW AVATAR</label>
+              <select id="signup-avatar-select">
+                <option value="👩‍🚀">👩‍🚀 Commander</option>
+                <option value="👨‍🚀">👨‍🚀 Navigator</option>
+                <option value="👽">👽 Alien Diplomat</option>
+                <option value="🤖">🤖 Cybernetic Droid</option>
+                <option value="👾">👾 Retro Space Invader</option>
+                <option value="🌌">🌌 Stardust Singularity</option>
+              </select>
+            </div>
+            <div class="modal-footer" style="padding-top:10px; margin-top:10px;">
+              <button type="submit" class="btn-space-neon" style="width:100%;">Initiate Deck Coordinates</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading scripts modules -->
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
